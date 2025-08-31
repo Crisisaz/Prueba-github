@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Layout con CSS Grid (semántico)</title>
+  <style>
+    /* Reset simple */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Tipografía y espaciado */
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      line-height: 1.4;
+      color: #222;
+      background: #f7f7f9;
+      padding: 1rem;
+    }
+
+    /* Contenedor principal: grid */
+    .site {
+      display: grid;
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "aside"
+        "footer";
+    }
+
+    header {
+      grid-area: header;
+      background: #1f6feb;
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    nav {
+      grid-area: nav;
+      background: white;
+      padding: .75rem 1rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    nav ul { display:flex; gap:1rem; list-style:none; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:#1f6feb; font-weight:600; }
+
+    main {
+      grid-area: main;
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      min-height: 220px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+
+    aside {
+      grid-area: aside;
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+
+    footer {
+      grid-area: footer;
+      background: #0f1724;
+      color: #cbd5e1;
+      padding: .75rem 1rem;
+      border-radius: 8px;
+      text-align: center;
+      font-size: .95rem;
+    }
+
+    /* Artículos dentro del main: muestra ejemplo de grid interno */
+    .posts {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    article {
+      background:#fff;
+      padding:.8rem;
+      border-radius:6px;
+      border: 1px solid rgba(0,0,0,.04);
+    }
+    article h2 { margin-bottom:.5rem; font-size:1.05rem; color:#0f1724; }
+    article p { color:#334155; font-size:.95rem; }
+
+    /* Layout para pantallas más anchas: nav lateral + main + aside en columna */
+    @media (min-width: 800px) {
+      .site {
+        grid-template-columns: 220px 1fr 280px;
+        grid-template-areas:
+          "header header header"
+          "nav main aside"
+          "footer footer footer";
+      }
+
+      nav ul { flex-direction: column; }
+      .posts { grid-template-columns: 1fr 1fr; } /* dos columnas de artículos */
+    }
+
+    /* Pequeño ajuste para muy anchos */
+    @media (min-width: 1200px) {
+      .site { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <h1>Mi Sitio Semántico</h1>
+      <p style="opacity:.85; margin-top:.4rem;">Ejemplo de layout con <strong>CSS Grid</strong> y etiquetas semánticas.</p>
+    </header>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#articulos">Artículos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="articulos" class="posts" aria-label="Listado de artículos">
+        <article>
+          <h2>Artículo 1</h2>
+          <p>Resumen breve del primer artículo. Usa &lt;article&gt; para contenido autocontenido y reutilizable.</p>
+        </article>
+
+        <article>
+          <h2>Artículo 2</h2>
+          <p>Otro artículo de ejemplo. Ideal para entradas de blog, noticias o posts.</p>
+        </article>
+
+        <article>
+          <h2>Artículo 3</h2>
+          <p>Las etiquetas semánticas favorecen SEO y accesibilidad cuando se usan correctamente.</p>
+        </article>
+      </section>
+    </main>
+
+    <aside aria-label="Barra lateral">
+      <h3>Sobre mí</h3>
+      <p>Soy Cris — desarrollador en práctica. Aquí puedes poner widgets, enlaces o información complementaria.</p>
+    </aside>
+
+    <footer>
+      <p>© 2025 Cris • Ejemplo de layout semántico • Hecho con CSS Grid</p>
+    </footer>
+  </div>
+</body>
+</html>
+
